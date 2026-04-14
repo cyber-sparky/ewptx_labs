@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}URL Fetch - DarkNet Market{% endblock %}
+{% block content %}
+<div class="row"><div class="col-md-8 mx-auto"><div class="card">
+    <div class="card-header"><h4>URL Content Fetcher</h4></div>
+    <div class="card-body">
+        <p>Fetch external content for product research.</p>
+        <form method="POST" action="/fetch">
+            <div class="input-group mb-3">
+                <input type="text" name="url" class="form-control" placeholder="https://example.com" required>
+                <button class="btn btn-primary" type="submit">Fetch</button>
+            </div>
+        </form>
+        {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+        {% if result %}<h5>Response:</h5><pre>{{ result }}</pre>{% endif %}
+    </div>
+</div></div></div>
+{% endblock %}

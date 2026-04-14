@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Tickets - DarkNet Market{% endblock %}
+{% block content %}
+<div class="row"><div class="col-md-9 mx-auto">
+    <div class="card mb-4">
+        <div class="card-header"><h4>Support Tickets</h4></div>
+        <div class="card-body">
+            {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+            <form method="POST" action="/tickets">
+                <div class="mb-3"><label class="form-label">Subject</label><input type="text" name="subject" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label">Description</label><textarea name="body" class="form-control" rows="3" required></textarea></div>
+                <button type="submit" class="btn btn-primary">Submit Ticket</button>
+            </form>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><h5>Your Tickets</h5></div>
+        <div class="card-body">
+            <table class="table table-dark table-striped">
+                <thead><tr><th>ID</th><th>Subject</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody>{% for t in tickets %}<tr><td>{{ t[0] }}</td><td>{{ t[1] }}</td><td><span class="badge bg-warning">{{ t[2] }}</span></td><td>{{ t[3] }}</td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    </div>
+</div></div>
+{% endblock %}

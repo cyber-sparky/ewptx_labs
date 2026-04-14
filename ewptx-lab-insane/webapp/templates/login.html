@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Login — {{ app_name }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 3rem auto; }
+    label { display: block; margin-top: 1rem; }
+    input { width: 100%; padding: 0.5rem; box-sizing: border-box; }
+    button { margin-top: 1.25rem; padding: 0.5rem 1rem; }
+    .err { color: #b00020; }
+    .flag { font-size: 0.75rem; color: #666; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <h1>{{ app_name }}</h1>
+  <p>Corporate login (lab)</p>
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  <form method="post" action="{{ url_for('login') }}">
+    <label>Username <input name="username" autocomplete="username"></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password"></label>
+    <button type="submit">Sign in</button>
+  </form>
+  <p><a href="{{ url_for('register') }}">Register</a></p>
+  <p class="flag">{{ flag }}</p>
+</body>
+</html>

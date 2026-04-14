@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Products - DarkNet Market{% endblock %}
+{% block content %}
+<div class="row"><div class="col-md-10 mx-auto"><div class="card">
+    <div class="card-header"><h4>Product Listings</h4></div>
+    <div class="card-body">
+        <div class="mb-3">
+            Sort by:
+            <a href="/products?sort=name&order=ASC" class="btn btn-sm btn-outline-primary">Name</a>
+            <a href="/products?sort=price&order=ASC" class="btn btn-sm btn-outline-primary">Price &#8593;</a>
+            <a href="/products?sort=price&order=DESC" class="btn btn-sm btn-outline-primary">Price &#8595;</a>
+            <a href="/products?sort=category&order=ASC" class="btn btn-sm btn-outline-primary">Category</a>
+        </div>
+        <table class="table table-dark table-striped">
+            <thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Price</th><th>Category</th></tr></thead>
+            <tbody>{% for r in results %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2][:80] }}...</td><td>${{ r[3] }}</td><td>{{ r[4] }}</td></tr>{% endfor %}</tbody>
+        </table>
+        <nav><a href="/products?sort={{ sort }}&order={{ order }}&page={{ (page|int)-1 }}" class="btn btn-sm btn-outline-primary">&laquo; Prev</a>
+        <span class="mx-2">Page {{ page }}</span>
+        <a href="/products?sort={{ sort }}&order={{ order }}&page={{ (page|int)+1 }}" class="btn btn-sm btn-outline-primary">Next &raquo;</a></nav>
+    </div>
+</div></div></div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Wallet - DarkNet Market{% endblock %}
+{% block content %}
+<div class="row"><div class="col-md-7 mx-auto"><div class="card">
+    <div class="card-header"><h4>Crypto Wallet</h4></div>
+    <div class="card-body">
+        <h3 class="text-center">${{ "%.2f"|format(balance|float) }}</h3>
+        <p class="text-center text-muted">Available Balance</p>
+        {% if message %}<div class="alert alert-warning">{{ message }}</div>{% endif %}
+        <hr>
+        <h5>Transfer Funds</h5>
+        <form method="POST" action="/wallet">
+            <input type="hidden" name="action" value="transfer">
+            <div class="mb-3"><label class="form-label">Recipient Username</label><input type="text" name="recipient" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label">Amount ($)</label><input type="number" name="amount" class="form-control" step="0.01" min="0.01" required></div>
+            <button type="submit" class="btn btn-primary w-100">Transfer</button>
+        </form>
+    </div>
+</div></div></div>
+{% endblock %}

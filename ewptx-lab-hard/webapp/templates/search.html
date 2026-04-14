@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Search - DarkNet Market{% endblock %}
+{% block content %}
+<div class="row"><div class="col-md-10 mx-auto"><div class="card">
+    <div class="card-header"><h4>Product Search</h4></div>
+    <div class="card-body">
+        <form method="GET" action="/search">
+            <div class="input-group mb-3">
+                <input type="text" name="q" class="form-control" placeholder="Search products..." value="{{ query }}">
+                <input type="text" name="cat" class="form-control" placeholder="Category filter (optional)" value="{{ cat }}" style="max-width:200px;">
+                <button class="btn btn-primary" type="submit">Search</button>
+            </div>
+        </form>
+        {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+        {% if results %}
+        <table class="table table-dark table-striped">
+            <thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Price</th><th>Category</th></tr></thead>
+            <tbody>{% for r in results %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2][:100] }}...</td><td>${{ r[3] }}</td><td>{{ r[4] }}</td></tr>{% endfor %}</tbody>
+        </table>
+        {% elif query %}<p>No results for "{{ query }}"</p>{% endif %}
+    </div>
+</div></div></div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Docs - DarkNet Market{% endblock %}
+{% block content %}
+<div class="row"><div class="col-md-8 mx-auto"><div class="card">
+    <div class="card-header"><h4>Documentation</h4></div>
+    <div class="card-body">
+        <p>Page: <code>{{ page }}</code></p>
+        <nav class="mb-3">
+            <a href="/docs?page=index" class="btn btn-sm btn-outline-primary me-1">Index</a>
+            <a href="/docs?page=api" class="btn btn-sm btn-outline-primary me-1">API</a>
+            <a href="/docs?page=faq" class="btn btn-sm btn-outline-primary">FAQ</a>
+        </nav>
+        <pre>{{ content }}</pre>
+    </div>
+</div></div></div>
+{% endblock %}

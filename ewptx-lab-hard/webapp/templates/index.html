@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}DarkNet Market - Home{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header"><h3>&#9760; Welcome to DarkNet Market</h3></div>
+            <div class="card-body">
+                {% if user %}
+                <p>Logged in as: <strong>{{ user.username }}</strong> [{{ user.role }}]</p>
+                {% else %}
+                <p>Anonymous access. <a href="/login">Login</a> or <a href="/register">Register</a> for full access.</p>
+                {% endif %}
+                <div class="row mt-4">
+                    <div class="col-md-3 mb-3"><div class="card"><div class="card-body text-center"><a href="/search" class="btn btn-outline-primary btn-sm">Search</a></div></div></div>
+                    <div class="col-md-3 mb-3"><div class="card"><div class="card-body text-center"><a href="/products" class="btn btn-outline-primary btn-sm">Products</a></div></div></div>
+                    <div class="col-md-3 mb-3"><div class="card"><div class="card-body text-center"><a href="/forum" class="btn btn-outline-primary btn-sm">Forum</a></div></div></div>
+                    <div class="col-md-3 mb-3"><div class="card"><div class="card-body text-center"><a href="/import" class="btn btn-outline-primary btn-sm">Import</a></div></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

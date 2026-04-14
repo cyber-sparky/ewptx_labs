@@ -1,0 +1,160 @@
+services:
+  # ─── Nginx Reverse Proxy (Port 80) ──────────────
+  # HTTP Request Smuggling (CL.TE), Cache Poisoning,
+  # CORS misconfiguration, CRLF via redirect
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - webapp
+      - api-gateway
+      - auth-svc
+    networks:
+      - frontend
+      - dmz
+    restart: unless-stopped
+
+  # ─── MySQL Database ──────────────────────────────
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: shadow_root_pass
+      MYSQL_DATABASE: shadow_corp
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - mysql_data:/var/lib/mysql
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pshadow_root_pass"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  # ─── MongoDB ─────────────────────────────────────
+  mongo:
+    image: mongo:7
+    volumes:
+      - ./db/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+      - mongo_data:/data/db
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ─── Redis Cache ─────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    command: redis-server --requirepass r3d1s_sh4d0w_p4ss_2024
+    networks:
+      - backend
+    restart: unless-stopped
+
+  # ─── Main Web App (behind Nginx) ────────────────
+  # SQLi+triple-encoding WAF, XSLT Injection, PDF SSRF,
+  # IDOR via UUID, Webhook stored SSRF, Cache admin,
+  # Cache poisoning via X-Forwarded-Host
+  webapp:
+    build: ./webapp
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: shadow_root_pass
+      DB_NAME: shadow_corp
+      REDIS_HOST: redis
+      REDIS_PASS: r3d1s_sh4d0w_p4ss_2024
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - dmz
+      - backend
+    restart: unless-stopped
+
+  # ─── OAuth2/SSO Auth Service (Port 9000) ─────────
+  # OAuth redirect_uri bypass, SAML assertion forgery,
+  # Dynamic client registration, Impersonation attack
+  auth-svc:
+    build: ./auth-svc
+    ports:
+      - "9000:9000"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: shadow_root_pass
+      DB_NAME: shadow_corp
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - dmz
+      - backend
+    restart: unless-stopped
+
+  # ─── API Gateway - Node.js (Port 3000) ──────────
+  # GraphQL batching/depth abuse, CRLF injection,
+  # Prototype pollution, WebSocket SQL injection,
+  # eval() via proto pollution chain
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: shadow_root_pass
+      DB_NAME: shadow_corp
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - dmz
+      - backend
+    restart: unless-stopped
+
+  # ─── PDF Generation Service (Internal) ──────────
+  # SSRF relay - fetches any URL from internal network
+  # Passes vault token in headers (credential leak)
+  pdf-service:
+    build: ./pdf-service
+    networks:
+      - backend
+    restart: unless-stopped
+
+  # ─── Webhook Processor (Internal) ───────────────
+  # Outbound SSRF, DNS rebinding simulation,
+  # Webhook signature validation
+  webhook-svc:
+    build: ./webhook-svc
+    networks:
+      - backend
+    restart: unless-stopped
+
+  # ─── Internal Vault (Deepest Internal) ──────────
+  # HashiCorp Vault clone - all secrets stored here
+  # Final target of SSRF chains
+  # Emergency access via internal service headers
+  internal-vault:
+    build: ./internal-vault
+    networks:
+      - backend
+    restart: unless-stopped
+
+networks:
+  frontend:
+    driver: bridge
+  dmz:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true
+
+volumes:
+  mysql_data:
+  mongo_data:

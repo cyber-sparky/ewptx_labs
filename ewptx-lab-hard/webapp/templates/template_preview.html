@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Template Preview - DarkNet Market{% endblock %}
+{% block content %}
+<div class="row"><div class="col-md-8 mx-auto"><div class="card">
+    <div class="card-header"><h4>Template Engine Preview</h4></div>
+    <div class="card-body">
+        <p>Test Jinja2 templates before applying them to product listings.</p>
+        <form method="POST" action="/templates/preview">
+            <div class="mb-3">
+                <label class="form-label">Template Code</label>
+                <textarea name="template" class="form-control" rows="8" placeholder="Hello {{ '{{' }} user.username {{ '}}' }}! Your role is {{ '{{' }} user.role {{ '}}' }}.">{% raw %}{% endraw %}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Render Template</button>
+        </form>
+        {% if error %}<div class="alert alert-danger mt-3">{{ error }}</div>{% endif %}
+        {% if result %}<h5 class="mt-4">Rendered Output:</h5><div class="card"><div class="card-body">{{ result | safe }}</div></div>{% endif %}
+    </div>
+</div></div></div>
+{% endblock %}

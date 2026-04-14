@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.venv/
+
+# Node
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Docker
+*.log
+docker-compose.override.yml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Environment / Secrets (these are intentionally in the lab, but good practice)
+# .env  <-- intentionally tracked for the lab
+
+# Database volumes (created by Docker)
+mysql_data/
+mongo_data/
+db_data/
+
+# Temp
+tmp/
+*.tmp

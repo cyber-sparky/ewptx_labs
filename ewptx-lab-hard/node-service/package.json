@@ -1,0 +1,13 @@
+{
+  "name": "darknet-node-service",
+  "version": "1.0.0",
+  "description": "Node.js microservice - eWPTX Hard Lab",
+  "main": "server.js",
+  "dependencies": {
+    "express": "^4.21.0",
+    "node-serialize": "^0.0.4",
+    "lodash": "^4.17.21",
+    "jsonwebtoken": "^9.0.2",
+    "ws": "^8.18.0"
+  }
+}

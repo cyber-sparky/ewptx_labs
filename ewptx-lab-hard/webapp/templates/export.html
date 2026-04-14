@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Export - DarkNet Market{% endblock %}
+{% block content %}
+<div class="row"><div class="col-md-8 mx-auto"><div class="card">
+    <div class="card-header"><h4>Data Export / Import</h4></div>
+    <div class="card-body">
+        <p>Import signed serialized data. <a href="/export?action=sample">Get sample with valid signature</a></p>
+        <form method="POST" action="/export">
+            <div class="mb-3"><label class="form-label">Serialized Data (Base64)</label>
+                <textarea name="data" class="form-control" rows="4" placeholder="Base64-encoded data..."></textarea></div>
+            <div class="mb-3"><label class="form-label">HMAC Signature (SHA256)</label>
+                <input type="text" name="signature" class="form-control" placeholder="sha256 hex digest..."></div>
+            <button type="submit" class="btn btn-primary">Import</button>
+        </form>
+        {% if error %}<div class="alert alert-danger mt-3">{{ error }}</div>{% endif %}
+        {% if result %}<div class="alert alert-success mt-3">{{ result }}</div>{% endif %}
+    </div>
+</div></div></div>
+{% endblock %}

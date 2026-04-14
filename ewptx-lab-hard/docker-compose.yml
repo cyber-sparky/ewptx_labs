@@ -1,0 +1,118 @@
+services:
+  # ─── MySQL Database ──────────────────────────────
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: darknet_root_pass
+      MYSQL_DATABASE: darknet_market
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/mysql
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pdarknet_root_pass"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  # ─── MongoDB ─────────────────────────────────────
+  mongo:
+    image: mongo:7
+    volumes:
+      - ./db/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+      - mongo_data:/data/db
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ─── Main Web Application (Port 8080) ───────────
+  # Vulns: SQLi+WAF, Blind SQLi, 2nd-Order SQLi, SSTI sandbox,
+  #        Blind XXE, SSRF+filter, Race Condition, XSS+WAF,
+  #        CSRF weak token, Deserialization+HMAC, LFI+WAF,
+  #        Host Header Poisoning, HTTP Param Pollution
+  webapp:
+    build: ./webapp
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: darknet_root_pass
+      DB_NAME: darknet_market
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - frontend
+      - backend
+    restart: unless-stopped
+
+  # ─── REST API + MongoDB (Port 8081) ──────────────
+  # Vulns: NoSQL Injection, IDOR, Mass Assignment,
+  #        API SQLi (filter param), GraphQL deep query,
+  #        Password vault leak, Rate limit bypass, Internal proxy
+  api:
+    build: ./api
+    ports:
+      - "8081:8081"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: darknet_root_pass
+      DB_NAME: darknet_market
+      MONGO_URI: mongodb://mongo:27017/darknet_sessions
+    depends_on:
+      db:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    networks:
+      - frontend
+      - backend
+    restart: unless-stopped
+
+  # ─── Node.js Microservice (Port 3000) ────────────
+  # Vulns: Prototype Pollution, Node Deserialization RCE,
+  #        JWT Algorithm Confusion (RS256->HS256),
+  #        WebSocket auth bypass, Open Redirect
+  node-service:
+    build: ./node-service
+    ports:
+      - "3000:3000"
+    networks:
+      - frontend
+      - backend
+    restart: unless-stopped
+
+  # ─── API Gateway (Internal, port 8888) ───────────
+  # Multi-hop SSRF target, open redirect chain
+  gateway:
+    build: ./gateway
+    networks:
+      - backend
+    restart: unless-stopped
+
+  # ─── Internal Service (NOT exposed) ──────────────
+  # Final SSRF target: admin panel, cloud metadata,
+  # credentials, secrets, deploy endpoint
+  internal-svc:
+    build: ./internal
+    networks:
+      - backend
+    restart: unless-stopped
+
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true
+
+volumes:
+  db_data:
+  mongo_data:

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DarkNet Market{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #0d0d0d; color: #c0c0c0; min-height: 100vh; font-family: 'Courier New', monospace; }
+        .navbar { background-color: #111 !important; border-bottom: 1px solid #1a1a2e; }
+        .navbar-brand { color: #ff003c !important; font-weight: bold; letter-spacing: 2px; }
+        .nav-link { color: #707080 !important; font-size: 0.9em; }
+        .nav-link:hover { color: #ff003c !important; }
+        .card { background-color: #111; border: 1px solid #1a1a2e; }
+        .card-header { background-color: #0a0a15; border-bottom: 1px solid #ff003c33; color: #ff003c; }
+        .btn-primary { background-color: #ff003c; border-color: #ff003c; }
+        .btn-primary:hover { background-color: #cc0030; border-color: #cc0030; }
+        .btn-outline-primary { color: #ff003c; border-color: #ff003c; }
+        .btn-outline-primary:hover { background-color: #ff003c; color: #fff; }
+        .form-control { background-color: #0a0a0a; border-color: #1a1a2e; color: #c0c0c0; }
+        .form-control:focus { background-color: #0a0a0a; color: #c0c0c0; border-color: #ff003c; box-shadow: 0 0 8px rgba(255,0,60,0.3); }
+        .table { color: #c0c0c0; }
+        .table-dark { --bs-table-bg: #111; --bs-table-striped-bg: #151520; }
+        .alert-danger { background-color: #1a0a0a; border-color: #ff003c; color: #ff6080; }
+        .alert-success { background-color: #0a1a0a; border-color: #00ff41; color: #00ff41; }
+        .alert-warning { background-color: #1a1a0a; border-color: #ffaa00; color: #ffcc00; }
+        pre { background-color: #050505; padding: 15px; border: 1px solid #1a1a2e; border-radius: 3px; color: #00ff41; overflow-x: auto; font-size: 0.85em; }
+        code { color: #ff003c; }
+        a { color: #ff003c; }
+        a:hover { color: #ff4060; }
+        .badge { font-weight: normal; }
+        .footer { background-color: #111; border-top: 1px solid #1a1a2e; padding: 12px 0; margin-top: 40px; }
+        .text-muted { color: #404050 !important; }
+        .skull { font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/"><span class="skull">&#9760;</span> DarkNet Market</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/search">Search</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/products">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/forum">Forum</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/import">Import</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/fetch">Fetch</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/export">Export</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/docs?page=index">Docs</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    {% if session.get('user') %}
+                    <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/wallet">Wallet</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/tickets">Tickets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/templates/preview">Templates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/settings">Settings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+                    {% else %}
+                    <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/register">Register</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-4">{% block content %}{% endblock %}</div>
+    <footer class="footer text-center"><div class="container"><span class="text-muted">DarkNet Market v2.1 | eWPTX Hard Lab</span></div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

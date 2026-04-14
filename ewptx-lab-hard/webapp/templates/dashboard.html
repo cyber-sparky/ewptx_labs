@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - DarkNet Market{% endblock %}
+{% block content %}
+<div class="row"><div class="col-md-10 mx-auto">
+    <div class="card mb-4">
+        <div class="card-header"><h4>Dashboard</h4></div>
+        <div class="card-body">
+            <p>Welcome, <strong>{{ user.username }}</strong></p>
+            <p>Role: <span class="badge bg-danger">{{ user.role }}</span> | User ID: {{ user.user_id if user.user_id else user.id }}</p>
+        </div>
+    </div>
+    {% if is_admin %}
+    <div class="card mb-4">
+        <div class="card-header" style="background:#1a0505;"><h4 style="color:#ff003c;">Admin - Secrets Vault</h4></div>
+        <div class="card-body">
+            <table class="table table-dark table-striped">
+                <thead><tr><th>Key</th><th>Value</th><th>Env</th></tr></thead>
+                <tbody>{% for s in admin_data %}<tr><td>{{ s[0] }}</td><td><code>{{ s[1][:60] }}{% if s[1]|length > 60 %}...{% endif %}</code></td><td>{{ s[2] }}</td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div></div>
+{% endblock %}

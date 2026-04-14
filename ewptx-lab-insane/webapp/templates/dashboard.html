@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard — {{ app_name }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; }
+    nav a { margin-right: 1rem; }
+    code { background: #f4f4f4; padding: 0.1rem 0.35rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('settings') }}">Settings</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+  <h1>Welcome, {{ user.sub }}</h1>
+  <p>Role: <code>{{ user.role }}</code> · UUID: <code>{{ user.uuid }}</code></p>
+  <ul>
+    <li><a href="{{ url_for('search') }}?q=&sort=id&order=ASC">Search documents</a></li>
+    <li><a href="{{ url_for('document_by_uuid', doc_uuid='doc-0001-aaaa-bbbb-ccccddddeeee') }}">Sample document (IDOR)</a></li>
+    <li><a href="{{ url_for('admin_cache') }}">Admin cache</a> (admin only)</li>
+  </ul>
+</body>
+</html>
