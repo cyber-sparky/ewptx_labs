@@ -86,7 +86,7 @@ check_files() {
 
 check_ports() {
     log_info "Checking required ports..."
-    local ports=(8080 8081 3000)
+    local ports=(9080 9081 3000)
     local blocked=0
     for port in "${ports[@]}"; do
         if ss -tlnp 2>/dev/null | grep -q ":${port} " || \
@@ -100,7 +100,7 @@ check_ports() {
         read -p "  " -n 1 -r; echo ""
         [[ ! $REPLY =~ ^[Yy]$ ]] && exit 1
     else
-        log_ok "Ports 8080, 8081, 3000 are available"
+        log_ok "Ports 9080, 9081, 3000 are available"
     fi
 }
 
@@ -152,8 +152,8 @@ print_info() {
     echo -e "${GREEN}  ${LAB_NAME} is READY${NC}"
     echo -e "${GREEN}════════════════════════════════════════════════${NC}"
     echo ""
-    echo -e "  Web App:      ${CYAN}http://localhost:8080${NC}"
-    echo -e "  REST API:     ${CYAN}http://localhost:8081/api/v2${NC}"
+    echo -e "  Web App:      ${CYAN}http://localhost:9080${NC}"
+    echo -e "  REST API:     ${CYAN}http://localhost:9081/api/v2${NC}"
     echo -e "  Node Service: ${CYAN}http://localhost:3000/node/api${NC}"
     echo -e "  WebSocket:    ${CYAN}ws://localhost:3000/node/ws${NC}"
     echo ""

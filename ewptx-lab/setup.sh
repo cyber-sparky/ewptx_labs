@@ -118,7 +118,7 @@ check_files() {
 check_ports() {
     log_info "Checking if required ports are available..."
 
-    local ports=(8080 8081)
+    local ports=(9080 9081)
     local blocked=0
 
     for port in "${ports[@]}"; do
@@ -140,7 +140,7 @@ check_ports() {
             exit 1
         fi
     else
-        log_ok "Ports 8080, 8081 are available"
+        log_ok "Ports 9080, 9081 are available"
     fi
 }
 
@@ -178,8 +178,8 @@ print_info() {
     echo -e "${GREEN}  ${LAB_NAME} is READY${NC}"
     echo -e "${GREEN}════════════════════════════════════════════════${NC}"
     echo ""
-    echo -e "  Web App:  ${CYAN}http://localhost:8080${NC}"
-    echo -e "  REST API: ${CYAN}http://localhost:8081/api/v1${NC}"
+    echo -e "  Web App:  ${CYAN}http://localhost:9080${NC}"
+    echo -e "  REST API: ${CYAN}http://localhost:9081/api/v1${NC}"
     echo ""
     echo -e "  Manage:"
     echo -e "    Stop:    ${YELLOW}$COMPOSE_CMD down${NC}"

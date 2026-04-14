@@ -78,7 +78,7 @@ sudo docker-compose up --build -d
 # Wait ~60 seconds for MySQL + MongoDB + Redis
 # Access points:
 #   Via Nginx:     http://localhost        (port 80)
-#   Direct Web:    http://localhost:8080
+#   Direct Web:    http://localhost:9080
 #   API Gateway:   http://localhost:3000
 #   Auth Service:  http://localhost:9000
 #   WebSocket:     ws://localhost:3000/api/v3/ws

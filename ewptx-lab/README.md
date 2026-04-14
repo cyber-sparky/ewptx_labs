@@ -36,8 +36,8 @@ docker compose up --build -d
 ```
 
 Wait ~30 seconds for MySQL to initialize, then access:
-- **Main Web App**: http://localhost:8080
-- **REST API**: http://localhost:8081/api/v1
+- **Main Web App**: http://localhost:9080
+- **REST API**: http://localhost:9081/api/v1
 - **Internal Service**: Not directly accessible (SSRF target)
 
 To stop:
@@ -77,7 +77,7 @@ docker compose down -v && docker compose up --build -d
 **Flag**: `FLAG{3nv_f1l3_3xp0s3d}`
 
 #### Challenge 2: API Discovery
-**Target**: API service (port 8081)
+**Target**: API service (port 9081)
 **Objective**: Enumerate all API endpoints, find swagger documentation, and discover hidden debug endpoints.
 **Hint**: Start at /api/v1 and follow the breadcrumbs.
 **Flag**: `FLAG{d3bug_3ndp01nt_3xp0s3d}`
@@ -87,7 +87,7 @@ docker compose down -v && docker compose up --build -d
 ### MODULE 2: Authentication Attacks (15%)
 
 #### Challenge 3: SQL Injection Login Bypass
-**Target**: http://localhost:8080/login
+**Target**: http://localhost:9080/login
 **Objective**: Bypass authentication using SQL injection. A basic WAF filters common SQLi keywords.
 **Hint**: The WAF checks lowercase only. Think about case variations.
 **Flag**: Login as admin to see the dashboard
@@ -115,7 +115,7 @@ docker compose down -v && docker compose up --build -d
 ### MODULE 3: Injection Vulnerabilities (15%)
 
 #### Challenge 7: SQL Injection (Error-Based / Blind)
-**Target**: http://localhost:8080/search?q=
+**Target**: http://localhost:9080/search?q=
 **Objective**: Extract data from the database via SQL injection through the search functionality. Strict WAF in place.
 **Hint**: Inline SQL comments (/**/) can break up keywords. Also try UNION with case mixing.
 **Flag**: `FLAG{sql1_pr0duct_d4t4_l34k}` (in products table internal_notes)
@@ -133,20 +133,20 @@ docker compose down -v && docker compose up --build -d
 **Flag**: Extract secrets table via this vector
 
 #### Challenge 10: Server-Side Template Injection (SSTI)
-**Target**: http://localhost:8080/feedback
+**Target**: http://localhost:9080/feedback
 **Objective**: Achieve code execution via Jinja2 template injection.
 **Hint**: The name and message fields are directly inserted into a Jinja2 template. Try `{{7*7}}` first.
 **Payload progression**: `{{7*7}}` → `{{config}}` → `{{''.__class__.__mro__}}`
 **Flag**: Read /flag.txt via SSTI RCE
 
 #### Challenge 11: XXE (XML External Entity Injection)
-**Target**: http://localhost:8080/import
+**Target**: http://localhost:9080/import
 **Objective**: Read local files via XXE in the XML parser.
 **Hint**: The XML parser has external entity resolution enabled. Define a DOCTYPE with ENTITY.
 **Flag**: `FLAG{lf1_p4th_tr4v3rs4l_succ3ss}` (in /flag.txt)
 
 #### Challenge 12: LDAP Injection
-**Target**: http://localhost:8080/directory
+**Target**: http://localhost:9080/directory
 **Objective**: Dump all entries from the employee directory using LDAP injection.
 **Hint**: Try the wildcard character `*` in the username search field.
 **Flag**: `FLAG{ld4p_1nj3ct10n_bypss}`
@@ -189,20 +189,20 @@ docker compose down -v && docker compose up --build -d
 ### MODULE 5: Server-Side Attacks (10%)
 
 #### Challenge 18: SSRF (Server-Side Request Forgery)
-**Target**: http://localhost:8080/fetch
+**Target**: http://localhost:9080/fetch
 **Objective**: Access the internal API service through the URL fetcher.
 **Hint**: The WAF blocks localhost/127.0.0.1 but not Docker service names. Check robots.txt or .env for internal hostnames.
 **Target URL**: `http://internal-api:5000/admin`
 **Flag**: `FLAG{ssrf_1nt3rn4l_s3rv1c3_4cc3ss}`
 
 #### Challenge 19: SSRF Chain to Cloud Metadata
-**Target**: http://localhost:8080/fetch
+**Target**: http://localhost:9080/fetch
 **Objective**: Access the simulated cloud metadata endpoint via SSRF.
 **Hint**: `http://internal-api:5000/metadata` simulates AWS EC2 metadata.
 **Flag**: `FLAG{cl0ud_m3t4d4t4_ssrf_ch41n}`
 
 #### Challenge 20: Insecure Deserialization
-**Target**: http://localhost:8080/export
+**Target**: http://localhost:9080/export
 **Objective**: Achieve Remote Code Execution via Python pickle deserialization.
 **Hint**: The endpoint deserializes base64-encoded pickle data. Craft a malicious pickle payload.
 **Payload**: Create a Python class with `__reduce__` method that executes system commands.
@@ -229,7 +229,7 @@ These aren't separate challenges but techniques needed across multiple challenge
 ## XSS Challenge Details
 
 #### Stored XSS with WAF Bypass
-**Target**: http://localhost:8080/comments
+**Target**: http://localhost:9080/comments
 **Objective**: Inject persistent XSS that survives the WAF filter.
 **WAF blocks**: `<script>`, `onerror`, `onload`, `onclick`, `alert(`, `javascript:`
 **Bypass ideas**:
@@ -239,18 +239,18 @@ These aren't separate challenges but techniques needed across multiple challenge
 - Example: `<svg/onload=confirm(1)>` (onload IS blocked, try onmouseover)
 
 #### Reflected XSS
-**Target**: http://localhost:8080/error?msg=
+**Target**: http://localhost:9080/error?msg=
 **Same WAF applies** - use alternative vectors.
 
 #### CSRF
-**Target**: http://localhost:8080/settings (POST)
+**Target**: http://localhost:9080/settings (POST)
 **Objective**: The settings update has no CSRF token. Craft an HTML page that auto-submits a form to change the victim's email.
 
 ---
 
 ## Path Traversal (LFI)
 
-**Target**: http://localhost:8080/docs?page=
+**Target**: http://localhost:9080/docs?page=
 **WAF blocks**: `../`, `..\`, `%2e%2e`, `%252e`
 **Bypass**: Try `....//` (double dots), `..%2f` (partial encoding), or symlink abuse.
 **Goal**: Read /etc/passwd or /flag.txt

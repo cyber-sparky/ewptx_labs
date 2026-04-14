@@ -61,8 +61,8 @@ sudo docker-compose up --build -d
 
 # Wait ~45 seconds for MySQL + MongoDB initialization
 # Then access:
-#   Web App:    http://localhost:8080
-#   API:        http://localhost:8081/api/v2
+#   Web App:    http://localhost:9080
+#   API:        http://localhost:9081/api/v2
 #   Node:       http://localhost:3000/node/api
 #   WebSocket:  ws://localhost:3000/node/ws
 ```

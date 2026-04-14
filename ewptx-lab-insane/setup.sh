@@ -87,7 +87,7 @@ check_files() {
 
 check_ports() {
     log_info "Checking required ports..."
-    local ports=(80 8080 3000 9000)
+    local ports=(80 9080 3000 9000)
     local blocked=0
     for port in "${ports[@]}"; do
         if ss -tlnp 2>/dev/null | grep -q ":${port} " || \
@@ -101,7 +101,7 @@ check_ports() {
         read -p "  " -n 1 -r; echo ""
         [[ ! $REPLY =~ ^[Yy]$ ]] && exit 1
     else
-        log_ok "Ports 80, 8080, 3000, 9000 are available"
+        log_ok "Ports 80, 9080, 3000, 9000 are available"
     fi
 }
 
@@ -161,7 +161,7 @@ print_info() {
     echo -e "${GREEN}════════════════════════════════════════════════${NC}"
     echo ""
     echo -e "  Via Nginx:    ${CYAN}http://localhost${NC}         (port 80)"
-    echo -e "  Direct Web:   ${CYAN}http://localhost:8080${NC}"
+    echo -e "  Direct Web:   ${CYAN}http://localhost:9080${NC}"
     echo -e "  API Gateway:  ${CYAN}http://localhost:3000/api/v3${NC}"
     echo -e "  Auth/OAuth:   ${CYAN}http://localhost:9000${NC}"
     echo -e "  WebSocket:    ${CYAN}ws://localhost:3000/api/v3/ws${NC}"
