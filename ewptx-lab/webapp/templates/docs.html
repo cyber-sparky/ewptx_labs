@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Documentation - eCorp Shop{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header"><h4>Documentation</h4></div>
+            <div class="card-body">
+                <p>Current page: <code>{{ page }}</code></p>
+                <nav>
+                    <a href="/docs?page=welcome" class="btn btn-sm btn-outline-primary me-2">Welcome</a>
+                    <a href="/docs?page=api-guide" class="btn btn-sm btn-outline-primary me-2">API Guide</a>
+                    <a href="/docs?page=faq" class="btn btn-sm btn-outline-primary">FAQ</a>
+                </nav>
+                <hr>
+                <pre>{{ content }}</pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

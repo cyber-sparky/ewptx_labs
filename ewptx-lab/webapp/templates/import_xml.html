@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Import Data - eCorp Shop{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header"><h4>Import Product Data (XML)</h4></div>
+            <div class="card-body">
+                <p>Upload or paste XML data to bulk import products.</p>
+
+                <ul class="nav nav-tabs mb-3" role="tablist">
+                    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#paste">Paste XML</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#upload">Upload File</a></li>
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="paste">
+                        <form method="POST" action="/import">
+                            <div class="mb-3">
+                                <label class="form-label">XML Data</label>
+                                <textarea name="xml_data" class="form-control" rows="10" placeholder='<?xml version="1.0"?>
+<products>
+  <item>
+    <name>Test Product</name>
+    <price>29.99</price>
+    <description>A test product</description>
+  </item>
+</products>'></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Parse XML</button>
+                        </form>
+                    </div>
+                    <div class="tab-pane" id="upload">
+                        <form method="POST" action="/import" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label class="form-label">XML File</label>
+                                <input type="file" name="xml_file" class="form-control" accept=".xml">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Upload & Parse</button>
+                        </form>
+                    </div>
+                </div>
+
+                {% if error %}
+                <div class="alert alert-danger mt-3">{{ error }}</div>
+                {% endif %}
+
+                {% if result %}
+                <h5 class="mt-4">Parsed Items:</h5>
+                <table class="table table-dark table-striped">
+                    <thead><tr><th>Name</th><th>Price</th><th>Description</th></tr></thead>
+                    <tbody>
+                        {% for item in result %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td>${{ item.price }}</td>
+                            <td>{{ item.description }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

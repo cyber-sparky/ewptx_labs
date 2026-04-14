@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Feedback - eCorp Shop{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-7 mx-auto">
+        <div class="card">
+            <div class="card-header"><h4>Submit Feedback</h4></div>
+            <div class="card-body">
+                <p>We value your feedback! Let us know how we can improve.</p>
+                <form method="POST" action="/feedback">
+                    <div class="mb-3">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Feedback Message</label>
+                        <textarea name="message" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                </form>
+                {% if result %}
+                {{ result | safe }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Profile - eCorp Shop{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% else %}
+        <div class="card mb-4">
+            <div class="card-header"><h4>User Profile</h4></div>
+            <div class="card-body">
+                <p><strong>Username:</strong> {{ user[1] }}</p>
+                <p><strong>Email:</strong> {{ user[2] }}</p>
+                <p><strong>Bio:</strong> {{ user[3] }}</p>
+                <p><strong>Role:</strong> <span class="badge bg-primary">{{ user[4] }}</span></p>
+            </div>
+        </div>
+
+        {% if orders %}
+        <div class="card">
+            <div class="card-header"><h5>Order History</h5></div>
+            <div class="card-body">
+                <table class="table table-dark table-striped">
+                    <thead><tr><th>Order ID</th><th>Product</th><th>Status</th></tr></thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>{{ order[0] }}</td>
+                            <td>{{ order[1] }}</td>
+                            <td>{{ order[2] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
